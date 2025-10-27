@@ -1,0 +1,5 @@
+apis:
+  apispeck.json:
+    alias: category-restful-api
+  apispec.yml:
+    alias: category-rest-full-api

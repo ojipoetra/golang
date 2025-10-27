@@ -1,0 +1,13 @@
+openapi: '3.0.3'
+info:
+  title: Article RESTFul API
+  description: API Spec for Article RESTFul API
+  version: '1.0'
+servers:
+  - url: https://localhost:8080/
+paths:
+  /test:
+    get:
+      responses:
+        '200':
+          description: OK

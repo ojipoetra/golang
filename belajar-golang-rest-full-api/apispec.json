@@ -1,0 +1,284 @@
+{
+   "openapi": "3.0.3",
+   "info": {
+      "title": "Article RESTFul API",
+      "version": "1.0"
+   },
+   "servers": [
+      {
+         "url": "http://localhost:8080"
+      }
+   ],
+   "paths": {
+      "/articles": {
+         "get": {
+            "description": "List All Articles",
+            "summary": "List All Articles",
+            "tags": [
+               "Article API"
+            ],
+            "security": [
+               {
+                  "ArticleAuth":[]
+               }
+            ],
+            "responses": {
+               "200": {
+                  "description": "Success get all articles",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "type": "object",
+                           "properties": {
+                              "code": {
+                                 "type": "number"
+                              },
+                              "status": {
+                                 "type": "string"
+                              },
+                              "data": {
+                                 "type": "array",
+                                 "items": {
+                                    "$ref": "#/components/schemas/Article"
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         },
+         "post": {
+            "description": "Create new article",
+            "summary": "Create New Articles",
+            "tags": [
+               "Article API"
+            ],
+            "security": [
+               {
+                  "ArticleAuth":[]
+               }
+            ],
+            "requestBody": {
+               "content": {
+                  "application/json": {
+                     "schema": {
+                        "$ref": "#/components/schemas/CreatOrUpdateArticle"
+                     }
+                  }
+               }
+            },
+            "responses": {
+               "200": {
+                  "description": "Success create new article",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "type": "object",
+                           "properties": {
+                              "code": {
+                                 "type": "number"
+                              },
+                              "status": {
+                                 "type": "string"
+                              },
+                              "data": {
+                                 "type": "array",
+                                 "items": {
+                                    "$ref": "#/components/schemas/Article"
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/articles/{article_id}": {
+         "get": {
+            "description": "Get Single Article",
+            "summary": "Get Single Article by ID",
+            "tags": [
+               "Article API"
+            ],
+            "security": [
+               {
+                  "ArticleAuth":[]
+               }
+            ],
+            "parameters": [
+               {
+                  "name": "article_id",
+                  "in": "path",
+                  "description": "Article Id"
+               }
+            ],
+            "responses": {
+               "200": {
+                  "description": "Success get article 1",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "type": "object",
+                           "properties": {
+                              "code": {
+                                 "type": "number"
+                              },
+                              "status": {
+                                 "type": "string"
+                              },
+                              "data": {
+                                 "type": "array",
+                                 "items": {
+                                    "$ref": "#/components/schemas/Article"
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         },
+         "post": {
+            "description": "Update Article",
+            "summary": "Update Article by ID",
+            "tags": [
+               "Article API"
+            ],
+            "security": [
+               {
+                  "ArticleAuth":[]
+               }
+            ],
+            "parameters": [
+               {
+                  "name": "article_id",
+                  "in": "path",
+                  "description": "Article Id"
+               }
+            ],
+            "requestBody": {
+               "content": {
+                  "application/json": {
+                     "schema": {
+                        "$ref": "#/components/schemas/CreatOrUpdateArticle"
+                     }
+                  }
+               }
+            },
+            "responses": {
+               "200": {
+                  "description": "Success update article 1",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "type": "object",
+                           "properties": {
+                              "code": {
+                                 "type": "number"
+                              },
+                              "status": {
+                                 "type": "string"
+                              },
+                              "data": {
+                                 "type": "array",
+                                 "items": {
+                                    "$ref": "#/components/schemas/Article"
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         },
+         "delete": {
+            "description": "Delete Article",
+            "summary": "Delete Article by ID",
+            "tags": [
+               "Article API"
+            ],
+            "security": [
+               {
+                  "ArticleAuth":[]
+               }
+            ],
+            "parameters": [
+               {
+                  "name": "article_id",
+                  "in": "path",
+                  "description": "Article Id"
+               }
+            ],
+            "responses": {
+               "200": {
+                  "description": "Success delete article 1",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "type": "object",
+                           "properties": {
+                              "code": {
+                                 "type": "number"
+                              },
+                              "status": {
+                                 "type": "string"
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   },
+   "components": {
+      "securitySchemes": {
+         "ArticleAuth":{
+            "type": "apiKey",
+            "in": "header",
+            "name": "X-API-Key",
+            "description": "Authentication for Article API"
+         }
+      },
+      "schemas": {
+         "CreatOrUpdateArticle": {
+            "type": "object",
+            "properties": {
+               "title": {
+                  "type": "string"
+               },
+               "content": {
+                  "type": "string"
+               }
+            }
+         },
+         "Article": {
+            "type": "object",
+            "properties": {
+               "id":{
+                  "type": "number"
+               },
+               "title": {
+                  "type": "string"
+               },
+               "content": {
+                  "type": "string"
+               },
+                "created_at": {
+                  "type": "string"
+               },
+               "updated_at":{
+                  "type": "string"
+               }
+            }
+         }
+      }
+   }
+}
